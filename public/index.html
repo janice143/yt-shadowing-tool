@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube 影子跟读 - Line by Line</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>YouTube 影子跟读</h1>
+          <p>解析字幕、逐行跟读、自动暂停。</p>
+        </div>
+        <div class="badge">Line by Line</div>
+      </header>
+
+      <section class="panel">
+        <div class="form">
+          <label class="field">
+            <span>YouTube 链接</span>
+            <input
+              id="youtubeUrl"
+              type="text"
+              value="https://www.youtube.com/watch?v=1RS1YrfQGDs"
+              placeholder="https://www.youtube.com/watch?v=..."
+            />
+          </label>
+          <label class="field">
+            <span>字幕语言</span>
+            <input id="lang" type="text" value="en" />
+          </label>
+          <label class="field">
+            <span>代理地址（HTTP/HTTPS）</span>
+            <input
+              id="proxyUrl"
+              type="text"
+              value="http://127.0.0.1:7890"
+              placeholder="http://127.0.0.1:7890"
+            />
+          </label>
+          <button id="loadBtn" class="primary">解析字幕</button>
+        </div>
+
+        <div class="settings">
+          <label class="toggle">
+            <input id="autoPause" type="checkbox" checked />
+            <span>逐行念完自动暂停</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="player-card">
+          <div id="player" class="player"></div>
+          <div class="player-meta">
+            <div>
+              <div class="label">当前行</div>
+              <div id="currentLine" class="current-line">尚未加载字幕</div>
+            </div>
+            <div class="meta-actions">
+              <button id="replayLine" class="ghost">重放当前行</button>
+              <button id="togglePlay" class="ghost">播放/暂停</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="captions-card">
+          <div class="card-header">
+            <h2>字幕逐行</h2>
+            <span id="captionCount">0 行</span>
+          </div>
+          <div id="captionsList" class="captions-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
